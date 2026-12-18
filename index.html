@@ -224,6 +224,23 @@
 <script>
 const posts = [
 {
+            "id": 86,
+            "title": "12 月免费 AI API 只留这 4 个：1 亿 tokens 只要 0.1 元，先别碰生产",
+            "category": "AI 工具实测",
+            "date": "2026-12-18",
+            "excerpt": "AMD Token Factory 常开免费、面壁 4 款 MiniCPM 限免、超算 0.1 元 1 亿 tokens、Hydra 1 Flash 开源。4 个入口怎么接、哪 3 个坑会封号，一次说清。",
+            "image": "",
+            "tags": [
+                "免费 API",
+                "AMD Token Factory",
+                "ModelBest",
+                "OCR",
+                "开源模型",
+                "代接入"
+            ],
+            "content": "..."
+        },
+{
             "id": 85,
             "title": "3 个 AI 秘书 12 月同时开放：$20 该开哪个，代配一单先看这 4 条",
             "category": "变现思路",
@@ -1315,6 +1332,23 @@ const posts = [
 <script>
 (function() {
     const allPosts = [
+{
+            "id": 86,
+            "title": "12 月免费 AI API 只留这 4 个：1 亿 tokens 只要 0.1 元，先别碰生产",
+            "category": "AI 工具实测",
+            "date": "2026-12-18",
+            "excerpt": "AMD Token Factory 常开免费、面壁 4 款 MiniCPM 限免、超算 0.1 元 1 亿 tokens、Hydra 1 Flash 开源。4 个入口怎么接、哪 3 个坑会封号，一次说清。",
+            "image": "",
+            "tags": [
+                "免费 API",
+                "AMD Token Factory",
+                "ModelBest",
+                "OCR",
+                "开源模型",
+                "代接入"
+            ],
+            "content": "<h2>结论先行</h2>\n<p>12 月能白用的 API 不少，值得留下的只有 4 个：AMD Token Factory（常开、未写截止）、面壁 ModelBest 的 4 款限免模型（视觉 + OCR）、超算互联网 0.1 元 1 亿 tokens 新户量包、Perplexity 刚开源的 Hydra 1 Flash（MIT）。前三个能直接跑活，第四个用来兜底。但它们都不是给生产环境用的：AMD 条款写明仅限试用与开发、不得转售（Radeon Cloud 文档，12 月 17 日核对）。</p>\n<h2>1. AMD Token Factory：主入口，一把 rc- 开头的 Key</h2>\n<p>中国站控制台打开 Token Factory，复制 API Key 就能调，不用开实例、不扣积分；接口兼容 OpenAI，改个 base URL 就能塞进 Cherry Studio、LangChain，也接受 Anthropic Messages 格式，Claude Code 这类客户端能直接接（AMD Radeon Cloud 文档，12 月 17 日核对）。限制写得清楚：约 30 请求/分钟/Key、8 并发/Key，每日用量按 pts 计、北京时间 0 点重置，超了返回 429（同上；赛博鸡蛋福利库 12 月 15 日核验）。模型清单会变，今天在列的有 DeepSeek-V4-Flash、Qwen3.8-27B、GLM-5.3-Flash、MiniCPM-V-4.7 等。</p>\n<h2>2. ModelBest：4 款限免，专干 OCR 和看图</h2>\n<p>MiniCPM-V-4.7-1B、V-4.7-35B-A3B、OCR-1.0、OCR-Jev 四款，输入和输出都标“限时免费”，不是只免输入（ModelBest 价格页，11 月 12 日更新，12 月 15 日复核）。视觉两款 256K 上下文，OCR 两款做文档解析和关键字段抽取；默认限流 30 RPM / 1 亿 TPM（视觉）、120 RPM / 1 亿 TPM（OCR）。同页另 4 款是付费的，模型 ID 错一位就切到计费模型。官方没写截止日，只承诺调价提前一周公告。</p>\n<h2>3. 超算互联网：0.1 元，1 亿 tokens，只此一次</h2>\n<p>新用户在 MaaS 特惠专场能从 6 款首单量包里挑 1 款，都是 0.10 元，其中两款 DeepSeek 直接给 1 亿 tokens（超算互联网，12 月 17 日）。只限新用户，资格与有效期以专场页面为准。适合把跑通的 demo 变成批量任务，别囤。</p>\n<h2>4. 兜底层：Hydra 1 Flash 或 Mistral 5 开放权重</h2>\n<p>Perplexity 12 月 16 日把 Hydra 1 Flash 按 MIT 放到 Hugging Face，底座是智谱 GLM-5.3-Flash，装官方 Rust CLI 后两条命令能拉起 4 个同伴分工做网页研究。Mistral 12 月 17 日放出 Mistral 5 Nano / Flash 预览，输入价 0.105 / 0.21 美元每百万 tokens。哪天真停了免费额度，这两条不用重写业务。</p>\n<h2>变现：别卖额度，卖接入</h2>\n<p>能收钱的不是 API，是替人接上。拿 OCR 限免做个最小 demo：拍 10 张进货单，抽出日期、金额、供应商，输出一张表。给做批发、开小店的人看一眼，报价 300–500 元/次，只收接入费，量大了让客户自己开账号付费。千万别把你领的免费 Key 转给别人用：AMD 条款明确禁止转售，封号比收款快。</p>\n<h2>今天就能做的 3 件事</h2>\n<ol>\n<li>AMD 中国站开 Token Factory，复制 Key，用 curl 发一句“你好”，记下响应头里的剩余额度。</li>\n<li>ModelBest 注册建 Key，在 Playground 跑一张自己的票据或表格截图，看字段抽得准不准。</li>\n<li>把这张图和输出结果拼成一张对比图，发给 1 个开店的朋友，问：这种东西你愿意花多少钱找人做好？</li>\n</ol>\n<p>来源：AMD Radeon Cloud Token Factory 文档（12 月 17 日核对）、赛博鸡蛋福利库（12 月 15 日）、ModelBest 模型与价格页（11 月 12 日更新，12 月 15 日复核）、VPS录（12 月 15 日）、超算互联网 MaaS 特惠专场（12 月 17 日）、Hugging Face（12 月 16 日）、Mistral 公告（12 月 17 日）、创营社 AI 日报（12 月 18 日）。</p>"
+        },
 {
             "id": 85,
             "title": "3 个 AI 秘书 12 月同时开放：$20 该开哪个，代配一单先看这 4 条",
