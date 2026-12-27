@@ -224,6 +224,22 @@
 <script>
 const posts = [
 {
+            "id": 95,
+            "title": "1 月 14 日 GPT-4o 全家下线：9 个旧 ID 换一个 luna，30 分钟改完，单价降 96%",
+            "category": "AI 工具实测",
+            "date": "2026-12-27",
+            "excerpt": "gpt-4o、gpt-4o-mini、gpt-4.1、gpt-4.1-mini 连同快照共 9 个 ID 于 2027 年 1 月 14 日停服，统一换 gpt-6-luna，输入价从 2.50 降到 0.10 美元。更早的还有 1 月 6 日的三个 TTS 模型，以及 1 月 20 日、22 日、2 月 10 日的四个日期。搜索、替换、算总账，三步半小时。",
+            "image": "",
+            "tags": [
+                "模型下线",
+                "gpt-6-luna",
+                "GPT-4o",
+                "TTS",
+                "迁移避坑"
+            ],
+            "content": "..."
+        },
+{
             "id": 94,
             "title": "12 月 31 日 24 个 AI 促销同日到期：3 个白拿、2 个续费、1 月 1 日 Gemini 起价翻倍",
             "category": "AI 资讯",
@@ -1467,6 +1483,22 @@ const posts = [
 <script>
 (function() {
     const allPosts = [
+{
+            "id": 95,
+            "title": "1 月 14 日 GPT-4o 全家下线：9 个旧 ID 换一个 luna，30 分钟改完，单价降 96%",
+            "category": "AI 工具实测",
+            "date": "2026-12-27",
+            "excerpt": "gpt-4o、gpt-4o-mini、gpt-4.1、gpt-4.1-mini 连同快照共 9 个 ID 于 2027 年 1 月 14 日停服，统一换 gpt-6-luna，输入价从 2.50 降到 0.10 美元。更早的还有 1 月 6 日的三个 TTS 模型，以及 1 月 20 日、22 日、2 月 10 日的四个日期。搜索、替换、算总账，三步半小时。",
+            "image": "",
+            "tags": [
+                "模型下线",
+                "gpt-6-luna",
+                "GPT-4o",
+                "TTS",
+                "迁移避坑"
+            ],
+            "content": "<h2>结论先行</h2>\n<p>OpenAI 弃用页把日期写死了：2027 年 1 月 14 日 <code>gpt-4o</code>、<code>gpt-4o-mini</code>、<code>gpt-4.1</code>、<code>gpt-4.1-mini</code> 连同日期快照共 9 个 ID 一起停服，统一换 <code>gpt-6-luna</code>（OpenAI Deprecations，2026-12-20 复核）。更早的是 1 月 6 日的三个 TTS 模型。GitHub 上约 550 万个公开文件提到过 <code>gpt-4o</code>，所以别凭印象判断有没有用到，搜一遍，30 分钟能改完。</p>\n<h2>一、先花 2 分钟：搜出项目里的旧 ID</h2>\n<p>搜这 5 组字符串：<code>gpt-4o</code>、<code>gpt-4.1</code>、<code>tts-1</code>、<code>gpt-image-2</code>、<code>opus-4-5</code>。Windows 用 PowerShell 的 <code>Select-String</code>，macOS 和 Linux 用 <code>grep -rn</code>，把命中的文件列成一张表，标上「上线中」还是「已废弃」。容易漏的地方：环境变量、配置文件、提示词模板里写死的模型名，以及中转代理脚本。</p>\n<h2>二、1 月 14 日：换 luna，单价最高降 96%</h2>\n<p>四个模型都换 <code>gpt-6-luna</code>，微调模型跟着基座同一天下线。每百万 tokens 美元价（各家定价页，2026-12-22 核对）：gpt-4o 是 2.50 输入 / 10 输出，gpt-4o-mini 是 0.15 / 0.60，gpt-4.1 是 2.00 / 8.00，gpt-4.1-mini 是 0.40 / 1.60；luna 统一 0.10 / 0.50。gpt-4o 那条等于输入降到 4%、输出降到 5%。</p>\n<p>但别只按单价拍板。luna 是推理模型，思考过程按输出计费，旧模型不产生这部分。Anthropic 的 Sonnet 5.6 就是现成的例子：价格没变，思考恒开，Claude Code 成本反而涨约 10%（StackMagpie 2026-12-25）。所以抽 100 条真实请求，两边各跑一遍，按总输出 tokens 乘单价算总账，再决定全量切。</p>\n<h2>三、1 月 6 日先到期：三个 TTS</h2>\n<p><code>tts-1</code>、<code>tts-1-hd</code>、<code>gpt-4o-mini-tts</code> 在 1 月 6 日停，推荐替换 <code>gpt-realtime-2.1-mini</code>。这是最早的一个日期，也最容易被漏，因为它常藏在「提前生成音频」的脚本和定时任务里。替换名带 realtime，接口形态和计费方式跟 <code>/audio/speech</code> 不同，别只改字符串，先用 3 句台词跑通再上线。</p>\n<h2>四、1 月 20 日和 22 日：语音模型与 Opus 4.5</h2>\n<p>1 月 20 日，<code>gpt-realtime</code>、<code>gpt-audio</code>、<code>gpt-4o-audio</code> 这批实时和音频模型停服，按模型分别换 <code>gpt-realtime-2.1</code>、<code>gpt-realtime-2.1-mini</code> 或 <code>gpt-audio-1.5</code>。1 月 22 日 Claude Opus 4.5 退役，换 Opus 5.6 或 5.5，都是 4 美元输入 / 20 美元输出，与旧价持平，迁移只需改模型名。</p>\n<h2>五、2 月 10 日：gpt-image-2</h2>\n<p><code>gpt-image-2</code> 停服，换 <code>gpt-image-2.6-sunburst</code> 或 <code>-flare</code>。还有六周，今天只在日历记一笔，出图脚本先跑 10 张对比风格，别等截止日才发现提示词要重写。</p>\n<h2>今天就能做的 3 件事</h2>\n<ol>\n<li>在项目里搜 5 组旧 ID，把命中文件写进一张表，先圈出 1 月 6 日要动的 TTS 那几处。</li>\n<li>TTS 换成 <code>gpt-realtime-2.1-mini</code>，跑 3 句台词确认接口和音色，这一个改完，6 日的坑就填了。</li>\n<li>抽 100 条真实请求，gpt-4o 和 luna 各跑一遍算总账（输出 tokens × 单价），确认降幅后再全量切。</li>\n</ol>\n<p>来源：OpenAI Deprecations 页（2026-10-14 通知；9 个 ID 于 1 月 14 日停服；TTS 1 月 6 日；音频模型 1 月 20 日；gpt-image-2 2 月 10 日；2026-12-20 复核）；StackMagpie《AI API price changes: week to 25 December 2026》（2026-12-25，luna 0.10/0.50、Opus 4.5 于 1 月 22 日退役、Sonnet 5.6 成本涨约 10%）；Urbanodx（2026-12-22，四个旧模型现价 2.50/10、0.15/0.60、2.00/8.00、0.40/1.60）；AIReviewReady（2026-12-11，GitHub 约 550 万个公开文件提到 gpt-4o）。</p>"
+        },
 {
             "id": 94,
             "title": "12 月 31 日 24 个 AI 促销同日到期：3 个白拿、2 个续费、1 月 1 日 Gemini 起价翻倍",
