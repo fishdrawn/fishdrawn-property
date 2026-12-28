@@ -224,6 +224,22 @@
 <script>
 const posts = [
 {
+            "id": 96,
+            "title": "0 服务器、0 信用卡：Antigravity 白送 10 个在线应用，30 分钟把接单页发上线",
+            "category": "提效指南",
+            "date": "2026-12-28",
+            "excerpt": "对话里说需求，Antigravity Apps 自动配好 HTTPS、Firestore 和 Google 登录，部署到 Cloud Run，官方写明最多 10 个免费在线应用、不用信用卡。预约页、报价单、库存表这 3 类活今天就能交，但 .cloud.run 子域名、地区条件、数据出境这 3 个坑要先看清。",
+            "image": "",
+            "tags": [
+                "Antigravity",
+                "Cloud Run",
+                "免费部署",
+                "接单",
+                "零服务器"
+            ],
+            "content": "..."
+        },
+{
             "id": 95,
             "title": "1 月 14 日 GPT-4o 全家下线：9 个旧 ID 换一个 luna，30 分钟改完，单价降 96%",
             "category": "AI 工具实测",
@@ -1483,6 +1499,22 @@ const posts = [
 <script>
 (function() {
     const allPosts = [
+{
+            "id": 96,
+            "title": "0 服务器、0 信用卡：Antigravity 白送 10 个在线应用，30 分钟把接单页发上线",
+            "category": "提效指南",
+            "date": "2026-12-28",
+            "excerpt": "对话里说需求，Antigravity Apps 自动配好 HTTPS、Firestore 和 Google 登录，部署到 Cloud Run，官方写明最多 10 个免费在线应用、不用信用卡。预约页、报价单、库存表这 3 类活今天就能交，但 .cloud.run 子域名、地区条件、数据出境这 3 个坑要先看清。",
+            "image": "",
+            "tags": [
+                "Antigravity",
+                "Cloud Run",
+                "免费部署",
+                "接单",
+                "零服务器"
+            ],
+            "content": "<h2>结论先行</h2>\n<p>Google 把「聊天到上线」这段接通了：Antigravity Apps 用一句提示词生成全栈 Web 应用，自动配好 HTTPS、数据库和 Google 登录，跑在 Cloud Run 上，地址是 <code>xxx.cloud.run</code>。官方文档写明最多 10 个免费在线应用、不用信用卡（Antigravity 文档，2026-12-28 读取）。对做代做、代配的人来说，这是目前门槛最低的交付路径：不买服务器、不配数据库，客户拿到就能用。</p>\n<h2>一、它替你干了哪三件事</h2>\n<p>托管用 Cloud Run，数据存 Cloud Firestore（带按范围控制的读写规则），登录用 Google Sign-In（Firebase Authentication）。你在 Remote Agents 对话里说需求，Agent 先让你连 Google Cloud，再写代码、部署，最后返回一个 HTTPS 地址；以后应用超出免费档，可以在原项目里升级，不用重新部署（同上文档）。</p>\n<p>免费部分是一个 Google 托管的 Starter Tier 项目：不绑卡、没有固定到期时间，但和 Google AI Studio 等受支持工具共用配额；官方页把对象写成「符合条件的 Google AI Pro / Ultra 账号」，个人号能不能白用，取决于地区和账户状态。</p>\n<h2>二、今天就能拿来交的 3 类活</h2>\n<p>官方示例里最值钱的是这三类：带后台名单的预约/报名页、不用登录的报价单与发票生成器、订单与库存表（配了 Google 登录就能多用户共用）。共同点是「数据要留下来」——静态页做不到，客户愿意为这一条多付钱。报价时把「含登录、含后台名单、含数据存储」写进交付清单，别按静态页的价收。</p>\n<h2>三、3 个坑先看清</h2>\n<p>一，只有 <code>.cloud.run</code> 子域名，想要自己的域名得另外挂。二，免费档有地区和账户活跃度条件，不满足就得绑卡走付费项目。三，数据落在 Firestore，客户数据出境要先说清楚，医疗、金融这类敏感单别碰。另外免费在线应用上限 10 个，测试项目别占满。</p>\n<h2>今天就能做的 3 件事</h2>\n<ol>\n<li>打开官方文档的 Apps 页，在 Remote Agents 里先跑「报价单生成器」示例，确认你的账号能连上 Google Cloud 并拿到 <code>.cloud.run</code> 地址。</li>\n<li>把示例改成你自己的接单页：加需求、预算、联系方式三个字段，再让 Agent 加一个只有你能看的名单页。</li>\n<li>把线上地址和「含登录、含数据存储、10 个免费名额」写进报价单，发给最近问过价的 3 个客户。</li>\n</ol>\n<p>来源：Google Antigravity 官方文档《Deploy and host apps》（2026-12-28 读取：最多 10 个免费在线应用、无需信用卡、Cloud Run / Firestore / Google Sign-In、Starter Tier 与 Google AI Studio 共享配额）；聚呀 AI 早报 2026-12-27（负责人 Varun Mohan 称所有 Antigravity 用户可直接部署；免费档需无当前或历史付费 Cloud Billing 记录，并满足地区与账户活跃度条件）。</p>"
+        },
 {
             "id": 95,
             "title": "1 月 14 日 GPT-4o 全家下线：9 个旧 ID 换一个 luna，30 分钟改完，单价降 96%",
