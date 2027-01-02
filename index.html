@@ -224,6 +224,22 @@
 <script>
 const posts = [
 {
+            "id": 101,
+            "title": "1–2 月 8 个下线日：GPT-4o 家族只剩 12 天，tts-1 只改模型名会直接报错",
+            "category": "AI 资讯",
+            "date": "2027-01-02",
+            "excerpt": "1 月 6 日 tts-1 / tts-1-hd / gpt-4o-mini-tts 先停，替代 gpt-realtime-2.1-mini 不能在 /v1/audio/speech 调；1 月 14 日 gpt-4o / 4.1 四个模型连日期快照和微调版一起停，只剩 12 天，统一换 gpt-6-luna；1 月 22 日 Claude Opus 4.5 API 停，1 月 30 日 Gemini TTS 预览停，2 月 26 日 whisper-1 系停。附 8 个日期和 4 个坑。",
+            "image": "",
+            "tags": [
+                "OpenAI",
+                "GPT-4o",
+                "API 下线",
+                "whisper-1",
+                "迁移清单"
+            ],
+            "content": "..."
+        },
+{
             "id": 100,
             "title": "1 月 1 日 4 笔 AI 账单开始多收：Gemini 3.8 Flash 翻倍，换 MiniMax M4 每 300 单省 1278 元",
             "category": "变现思路",
@@ -1563,6 +1579,22 @@ const posts = [
 <script>
 (function() {
     const allPosts = [
+{
+            "id": 101,
+            "title": "1–2 月 8 个下线日：GPT-4o 家族只剩 12 天，tts-1 只改模型名会直接报错",
+            "category": "AI 资讯",
+            "date": "2027-01-02",
+            "excerpt": "1 月 6 日 tts-1 / tts-1-hd / gpt-4o-mini-tts 先停，替代 gpt-realtime-2.1-mini 不能在 /v1/audio/speech 调；1 月 14 日 gpt-4o / 4.1 四个模型连日期快照和微调版一起停，只剩 12 天，统一换 gpt-6-luna；1 月 22 日 Claude Opus 4.5 API 停，1 月 30 日 Gemini TTS 预览停，2 月 26 日 whisper-1 系停。附 8 个日期和 4 个坑。",
+            "image": "",
+            "tags": [
+                "OpenAI",
+                "GPT-4o",
+                "API 下线",
+                "whisper-1",
+                "迁移清单"
+            ],
+            "content": "<h2>结论先行</h2>\n<p>OpenAI 官方 deprecations 页 1 月 1 日核对：到 2 月底有 5 个停用日期，最先到的是 1 月 6 日的 tts-1 / tts-1-hd / gpt-4o-mini-tts。官方给的替代是 gpt-realtime-2.1-mini，但官方 TTS 指南写明它「不是 /v1/audio/speech 支持的模型」——只改模型名一定报错，得改走 Realtime API 流程。真正的大头是 1 月 14 日：gpt-4o、gpt-4o-mini、gpt-4.1、gpt-4.1-mini 连日期快照和微调版一起停，替代统一写 gpt-6-luna（公告日 2026-10-14，到今天只剩 12 天）。除此之外 Anthropic 1 月 22 日停 claude-opus-4-5-20251101，Google 1 月 30 日停 3 个 Gemini TTS 预览。</p>\n<h2>8 个日期，按顺序抄</h2>\n<p>1 月 4 日 9:00（北京时间）：Claude 付费计划 2 倍额度活动结束，回正常计数。1 月 6 日：OpenAI TTS 三个模型（含日期快照共 5 个 ID）停用。1 月 14 日：GPT-4o / 4.1 四个模型 9 个 ID 加微调版。1 月 20 日：旧代 realtime 和 audio（gpt-realtime、gpt-audio、gpt-4o-realtime 等）换 gpt-realtime-2.1 / gpt-audio-1.5。1 月 22 日：claude-opus-4-5-20251101 和无日期别名一起停，迁 Opus 5.6（输入 4 / 输出 20 美元每百万 token，100 万上下文，2026-12-21 发布）。1 月 30 日：gemini-2.5-flash-preview-tts 等 3 个预览 TTS 停。2 月 10 日：gpt-image-2 换 gpt-image-2.6-sunburst 或 2.6-flare。2 月 26 日：whisper-1、gpt-4o-transcribe 系共 5 个 ID 换 gpt-transcribe / gpt-live-transcribe。</p>\n<h2>4 个最容易踩的坑</h2>\n<p>一，改名不等于迁移，tts-1 那条换的是接口（OpenAI TTS 指南 2027-01-01）。二，带日期快照和微调模型同日停，只在代码里搜「gpt-4o」会漏掉 gpt-4o-2024-11-20 和基于它微调的模型。三，这些日期只管 API：网页版 ChatGPT、Codex 照常用，别被「GPT-4o 要没了」吓得去改本来没坏的流程；反过来，脚本里写死模型名的地方必须动。四，1 月 4 日额度回调后你会觉得「比上周更容易撞上限」，那不是故障；这两周用着顺就想升档的，建议按正常额度再跑 1–2 周再决定（第三方核对文建议，非官方说法）。</p>\n<h2>1 月 14 日那波怎么改不返工</h2>\n<p>别做字符串替换。先把模型名抽到配置或环境变量，一处改完；拿 20 条真实样本跑新旧对比，重点看 JSON 结构、拒答率、长文是否被截断。gpt-6-luna 和 Opus 5.6 的默认推理强度都跟旧模型不同，同一提示词输出形态会变，解析代码要能兜住。微调模型先查清基座停用日，重训排期别压到 14 号当天。</p>\n<h2>今天就能做的 3 件事</h2>\n<ol>\n<li>在项目里全局搜 tts-1、tts-1-hd、gpt-4o、gpt-4.1、whisper-1 五个字符串，命中处记成一张表（文件 + 行号 + 用途），十分钟能搜完。</li>\n<li>排最急两件：1 月 6 日的 TTS 改 Realtime API 流程、1 月 14 日的对话模型换 gpt-6-luna，今天各跑 20 条样本对比。</li>\n<li>日历挂 1 月 5 日和 1 月 13 日两个提醒，并给脚本加「模型不存在」告警，别等客户先发现报错。</li>\n</ol>\n<p>来源：OpenAI 官方 deprecations 页与 Text to speech 指南（2027-01-01 核对）；engineer-notes 2026-12-26、markenote 2026-12-30、aialternativeto 2027-01-01 汇总；Anthropic 引退公告 2026-11-23；Opus 5.6 发布与价格 2026-12-21（lunluo 2027-01-02 价格核对）；Google 定价页 Gemini TTS 预览停用；Claude 额度活动截止 2027-01-03 16:00 PT（sidehasu 2027-01-01）。日期以官方页当日公示为准。</p>"
+        },
 {
             "id": 100,
             "title": "1 月 1 日 4 笔 AI 账单开始多收：Gemini 3.8 Flash 翻倍，换 MiniMax M4 每 300 单省 1278 元",
